@@ -9,7 +9,7 @@
 
 ## 📋 Overview
 
-This project provides an affordable, real-time communication solution for deaf and hard-of-hearing individuals by converting spoken words and incoming phone calls into visual text displayed on smart glasses. The system uses speech recognition on a Flutter mobile app and transmits the text wirelessly to ESP32-powered smart glasses with an OLED display.
+This project provides an affordable, real-time communication solution for deaf and hard-of-hearing individuals by converting spoken words into visual text displayed on smart glasses. The system uses speech recognition on a Flutter mobile app and transmits the text wirelessly to ESP32-powered smart glasses with an OLED display.
 
 ### ✨ Key Features
 

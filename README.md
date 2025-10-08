@@ -30,6 +30,7 @@ This project provides an affordable, real-time communication solution for deaf a
 | **Power** | 3.7V Li-ion Battery Pack |
 | **Frame** | Glasses Frame for mounting |
 | **Mobile Device** | Android 6.0+ with WiFi |
+| **Battery Charger** | TP4056 Charge controller |
 
 ## 📱 Software Stack
 
@@ -77,6 +78,10 @@ Tools → Manage Libraries → Search and Install:
 | GND | GND |
 | SCL | GPIO 22 |
 | SDA | GPIO 21 |
+
+<img width="830" height="455" alt="image" src="https://github.com/user-attachments/assets/46afbfa1-350b-44e3-8910-9dbedab4b980" />
+
+
 
 **4. Upload the Code:**
 - Connect ESP32 via USB
@@ -205,4 +210,9 @@ Contributions are welcome! This project aims to improve accessibility for the de
 | **Text Not Scrolling** | Verify message length > 128px, check scroll speed settings, ensure display.display() is called |
 
 ## 📊 System Architecture
+
+<img width="790" height="471" alt="image" src="https://github.com/user-attachments/assets/5bdcf777-fabb-4450-abf7-37296db8e2b8" />
+
+## Final Product 
+<img width="375" height="324" alt="image" src="https://github.com/user-attachments/assets/35b87477-3d22-4765-99d9-d830cf9c250a" />
 

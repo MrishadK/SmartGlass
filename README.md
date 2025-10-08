@@ -100,9 +100,9 @@ Tools → Manage Libraries → Search and Install:
 - ✅ Internet access
 
 **5. Run the App:**
-'''bash 
+```bash 
 flutter run
-
+```
 
 
 
@@ -138,24 +138,24 @@ flutter run
 
 **Adjust Scroll Speed** (in ESP32 code):
 
-'''bash
+```bash
 x -= 2; // Decrease for slower, increase for faster
 delay(50); // Increase for slower, decrease for faster
-
+```
 
 ### Customizing Flutter App
 
 **Change ESP32 IP Address** (in Flutter code):
-'''bash
+```bash
 Uri.parse('http://YOUR_ESP32_IP/?message=$message')
-
+```
 
 
 **Adjust Speech Recognition Settings:**
-'''bash
+```bash
 listenFor: Duration(minutes: 10), // Max listening duration
 pauseFor: Duration(seconds: 3), // Pause before stopping
-
+```
 
 
 ## 🎯 Features in Detail

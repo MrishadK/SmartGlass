@@ -1,218 +1,160 @@
-# 🎧 Voice-to-Text Smart Glasses for Deaf People
+<div align="center">
 
-> **An innovative assistive technology that converts speech and phone calls into real-time visual text using ESP32 and Flutter**
+# 👓 Voice-to-Text Smart Glasses
+
+**Live captions and call alerts for deaf and hard-of-hearing people**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![ESP32](https://img.shields.io/badge/ESP32-Compatible-green.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-3.0+-02569B.svg)
 ![Platform](https://img.shields.io/badge/platform-Android-brightgreen.svg)
 
-## 📋 Overview
+[Features](#-features) • [Hardware](#-hardware) • [Setup](#-quick-start) • [Usage](#-usage) • [Troubleshooting](#-troubleshooting)
 
-This project provides an affordable, real-time communication solution for deaf and hard-of-hearing individuals by converting spoken words into visual text displayed on smart glasses. The system uses speech recognition on a Flutter mobile app and transmits the text wirelessly to ESP32-powered smart glasses with an OLED display.
+<img width="375" alt="Finished smart glasses" src="https://github.com/user-attachments/assets/35b87477-3d22-4765-99d9-d830cf9c250a" />
 
-### ✨ Key Features
+</div>
 
-- **Real-time Speech-to-Text Conversion**: Continuous voice recognition with automatic restart functionality
-- **Incoming Call Notifications**: Displays caller information directly on the glasses
-- **Scrolling Text Display**: Automatically scrolls long messages for better readability
-- **Low Latency Communication**: Direct WiFi connection between phone and glasses
-- **Dark/Light Mode**: Theme toggle for comfortable viewing in different environments
-- **Device Management**: Track and manage connected ESP32 devices
+---
 
-## 🛠️ Hardware Requirements
+## 💡 How It Works
 
-| Component | Specification |
-|:----------|:--------------|
-| **Microcontroller** | ESP32 Development Board |
-| **Display** | SSD1306 OLED Display (128x64) |
-| **Connection** | I2C Wires (SDA/SCL) |
-| **Power** | 3.7V Li-ion Battery Pack |
-| **Frame** | Glasses Frame for mounting |
-| **Mobile Device** | Android 6.0+ with WiFi |
-| **Battery Charger** | TP4056 Charge controller |
+**🗣️ Speech** → **📱 Flutter app** → **📶 WiFi** → **🔲 ESP32** → **👓 OLED display**
 
-## 📱 Software Stack
+The phone recognizes speech and sends the text to the glasses over the ESP32's own WiFi network.
 
-### Mobile App
+<img width="790" alt="System architecture" src="https://github.com/user-attachments/assets/5bdcf777-fabb-4450-abf7-37296db8e2b8" />
 
-| Component | Technology |
-|:----------|:-----------|
-| **Framework** | Flutter 3.0+ |
-| **Language** | Dart |
-| **Speech Recognition** | `speech_to_text` |
-| **HTTP Client** | `http` |
-| **Call Detection** | `telephony` |
-| **Permissions** | `permission_handler` |
+## ✨ Features
 
-### ESP32 Firmware
+| Feature | What you get |
+|:--|:--|
+| 🎙️ **Live captions** | Speech shown as text, with automatic restart after timeouts |
+| 📞 **Call alerts** | Incoming caller number shown on the glasses |
+| ↔️ **Smart text layout** | Short messages centered, long messages scroll |
+| 🌗 **Themes** | Dark and light mode in the app |
+| 📟 **Device management** | View connected ESP32 devices |
 
-| Component | Library |
-|:----------|:--------|
-| **Graphics** | Adafruit_GFX |
-| **Display Driver** | Adafruit_SSD1306 |
-| **WiFi** | WiFi (AP Mode) |
-| **Web Server** | ESPAsyncWebServer |
-| **Async TCP** | AsyncTCP |
+## 🛠️ Hardware
 
-## 🚀 Getting Started
+| Part | Specification |
+|:--|:--|
+| Microcontroller | ESP32 development board |
+| Display | SSD1306 OLED, 128×64, I2C |
+| Power | 3.7 V Li-ion battery with TP4056 charger |
+| Frame | Glasses frame for mounting |
+| Phone | Android 6.0+ with WiFi |
 
-### ESP32 Setup
+### Wiring
 
-**1. Install Arduino IDE** and add ESP32 board support
-
-**2. Install Required Libraries:**
-Tools → Manage Libraries → Search and Install:
-
-- Adafruit GFX Library
-- Adafruit SSD1306
-- ESPAsyncWebServer
-- AsyncTCP
-
-
-**3. Hardware Connections:**
-
-| SSD1306 OLED | ESP32 Pin |
-|:-------------|:----------|
+| OLED | ESP32 |
+|:--|:--|
 | VCC | 3.3V |
 | GND | GND |
 | SCL | GPIO 22 |
 | SDA | GPIO 21 |
 
-<img width="830" height="455" alt="image" src="https://github.com/user-attachments/assets/46afbfa1-350b-44e3-8910-9dbedab4b980" />
+<img width="830" alt="Wiring diagram" src="https://github.com/user-attachments/assets/46afbfa1-350b-44e3-8910-9dbedab4b980" />
 
+> [!IMPORTANT]
+> The TP4056 only charges the battery. Check that your board and wiring give the ESP32 a suitable, protected supply.
 
+## 🚀 Quick Start
 
-**4. Upload the Code:**
-- Connect ESP32 via USB
-- Select board: "ESP32 Dev Module"
-- Upload the provided `esp32_smart_glasses.ino`
+### 1. Flash the ESP32
 
-**5. WiFi Configuration:**
-- **Network Name**: `ESP32_AP`
-- **Password**: `12345678`
-- **Static IP**: `192.168.1.1`
+1. Install the Arduino IDE and ESP32 board support.
+2. Install **Adafruit GFX**, **Adafruit SSD1306**, **ESPAsyncWebServer** and **AsyncTCP**.
+3. Select **ESP32 Dev Module** and upload `esp32_smart_glasses.ino`.
 
+### 2. Run the app
 
-**4. Configure Permissions** (already set in AndroidManifest.xml):
-- ✅ Microphone access
-- ✅ Phone state access
-- ✅ Internet access
-
-**5. Run the App:**
-```bash 
+```bash
+git clone <your-repository-url>
+cd <project-folder>
+flutter pub get
 flutter run
 ```
 
+### 3. Connect
 
+| Setting | Value |
+|:--|:--|
+| Network | `ESP32_AP` |
+| Password | `12345678` |
+| Glasses IP | `192.168.1.1` |
+
+> [!WARNING]
+> Change the default password before everyday use.
 
 ## 📖 Usage
 
-### Initial Setup
-1. Power on the ESP32 smart glasses
-2. Connect your phone to WiFi network `ESP32_AP` (password: `12345678`)
-3. Launch the Flutter app
-4. Grant microphone and phone permissions when prompted
-
-### Normal Operation
-1. The app automatically starts listening for speech
-2. Speak naturally near your phone's microphone
-3. Recognized text appears instantly on the OLED display
-4. Long messages automatically scroll across the screen
-5. Incoming calls display "CALLING..." with caller information
-
-### Navigation
-- **Home Tab**: View listening status and last detected speech
-- **Devices Tab**: Monitor connected ESP32 devices
-- **Theme Toggle**: Switch between dark and light modes
+1. Power on the glasses.
+2. Connect your phone to `ESP32_AP`.
+3. Open the app and allow microphone and phone permissions.
+4. Speak near the phone. The text appears on the glasses.
 
 ## 🔧 Configuration
 
-### Customizing ESP32 Settings
+**WiFi name and password** (ESP32):
 
-**Change WiFi Credentials** (in ESP32 code):
-
-- const char *ssid = "YourNetworkName";
-- const char *password = "YourPassword";
-
-
-**Adjust Scroll Speed** (in ESP32 code):
-
-```bash
-x -= 2; // Decrease for slower, increase for faster
-delay(50); // Increase for slower, decrease for faster
+```cpp
+const char *ssid = "YourNetworkName";
+const char *password = "YourPassword";
 ```
 
-### Customizing Flutter App
+**Scroll speed** (ESP32):
 
-**Change ESP32 IP Address** (in Flutter code):
-```bash
-Uri.parse('http://YOUR_ESP32_IP/?message=$message')
+```cpp
+x -= 2;    // Larger step = faster
+delay(50); // Longer delay = slower
 ```
 
+**Sending text** (Flutter). This encodes characters such as `&` and `#` safely:
 
-**Adjust Speech Recognition Settings:**
-```bash
-listenFor: Duration(minutes: 10), // Max listening duration
-pauseFor: Duration(seconds: 3), // Pause before stopping
+```dart
+final uri = Uri.http('192.168.1.1', '/', {'message': message});
 ```
 
+**Speech timing** (Flutter):
 
-## 🎯 Features in Detail
+```dart
+listenFor: Duration(minutes: 10),
+pauseFor: Duration(seconds: 3),
+```
 
-### Continuous Speech Recognition
-The app uses a sophisticated restart mechanism to maintain 24/7 listening capability:
-- ✅ Automatic restart on speech timeout
-- ✅ Error recovery with 500ms delay
-- ✅ Periodic 5-minute refresh for stability
+Android may stop listening sooner than these values.
 
-### Call Detection
-Real-time phone state monitoring displays caller information instantly:
-- 📞 Incoming call: Shows "INCOMING_CALL" + number
-- 📵 Call ended: Shows "CALL_ENDED"
-- ❓ Unknown numbers: Shows "Unknown"
+## ⚠️ Limitations
 
-### Text Scrolling Algorithm
-Smart text handling based on content length:
-- 📏 Short text: Centered display
-- ↔️ Long text: Smooth left-to-right scrolling
-- 📐 Automatic bounds calculation
-
-## 🤝 Contributing
-
-Contributions are welcome! This project aims to improve accessibility for the deaf community.
-
-### How to Contribute
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-### Ideas for Enhancement
-- [ ] Bluetooth connectivity option
-- [ ] Multi-language support
-- [ ] Gesture control integration
-- [ ] Battery level indicator
-- [ ] Message history storage
-- [ ] Adjustable font sizes
-- [ ] Voice profiles for multiple speakers
-- [ ] Offline speech recognition
+- Speech recognition may need internet, which `ESP32_AP` does not provide.
+- Words can be missed while recognition restarts.
+- Noise and overlapping speakers reduce accuracy.
+- Phone calls show alerts only, not captions of the conversation.
 
 ## 🐛 Troubleshooting
 
-| Problem | Solution |
-|:--------|:---------|
-| **ESP32 Not Connecting** | Verify WiFi credentials, ensure phone is connected to `ESP32_AP`, check IP is `192.168.1.1`, restart ESP32 |
-| **No Text on Display** | Confirm OLED connections (SDA/SCL on GPIO 21/22), check I2C address is `0x3C`, verify display init in Serial Monitor |
-| **Speech Recognition Not Working** | Grant microphone permissions, test microphone in other apps, check internet connection, restart Flutter app |
-| **App Crashes on Call** | Enable phone permissions in app settings, update telephony package, check Android version (min API 23) |
-| **Text Not Scrolling** | Verify message length > 128px, check scroll speed settings, ensure display.display() is called |
+| Problem | Try this |
+|:--|:--|
+| Glasses not connecting | Join `ESP32_AP`, then restart the ESP32. If it still fails, turn mobile data off as a test. |
+| Blank display | Check wiring and the I2C address (usually `0x3C`). |
+| Speech not recognized | Check microphone permission and internet access. |
+| Crash on incoming call | Check phone permissions and `telephony` package compatibility. |
+| Text not scrolling | Check the text is wider than 128 px and `display.display()` is called. |
 
-## 📊 System Architecture
+## 🗺️ Roadmap
 
-<img width="790" height="471" alt="image" src="https://github.com/user-attachments/assets/5bdcf777-fabb-4450-abf7-37296db8e2b8" />
+- [ ] Bluetooth connectivity
+- [ ] Offline speech recognition
+- [ ] Multi-language support
+- [ ] Adjustable font size
+- [ ] Battery level indicator
+- [ ] Message history
 
-## Final Product 
-<img width="375" height="324" alt="image" src="https://github.com/user-attachments/assets/35b87477-3d22-4765-99d9-d830cf9c250a" />
+## 🤝 Contributing
 
+Fork the repository, create a feature branch, commit your changes and open a pull request.
+
+## 📄 License
+
+MIT. See `LICENSE`.
